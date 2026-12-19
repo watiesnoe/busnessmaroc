@@ -28,9 +28,13 @@ class GoogleAuthController extends Controller
                 $user = User::create([
                     'name' => $googleUser->getName(),
                     'email' => $googleUser->getEmail(),
-                    'password' => Hash::make(Str::random(12)),
+                    'password' => Hash::make(Str::random(40)),
                     'role' => 'client',
                 ]);
+            }
+
+            if ($user->active === false) {
+                return redirect('/se_connecter')->withErrors(['email' => 'Votre compte a été désactivé. Contactez l’administrateur.']);
             }
 
             Auth::login($user);

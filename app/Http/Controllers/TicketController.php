@@ -9,6 +9,7 @@ use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 use SimpleSoftwareIO\QrCode\Facades\QrCode;
 class TicketController extends Controller
 {
@@ -58,11 +59,21 @@ class TicketController extends Controller
         if (Auth::check()) {
             $user = Auth::user();
         } else {
-            // Récupérer ou créer l'utilisateur
-            $user = User::firstOrCreate(
-                ['email' => $request->email],
-                ['name' => $request->nom, 'password' => Hash::make('passwordpardefault')]
-            );
+            // Un compte existe déjà avec cet email : son propriétaire doit se connecter.
+            // (Avant, n'importe qui pouvait rattacher des tickets au compte d'un autre.)
+            if (User::where('email', $request->email)->exists()) {
+                return response()->json([
+                    'message' => 'Un compte existe déjà avec cet email. Connectez-vous pour réserver.',
+                ], 409);
+            }
+
+            // Nouveau compte avec un mot de passe aléatoire : l'utilisateur
+            // le définit ensuite via « Mot de passe oublié ».
+            $user = User::create([
+                'name' => $request->nom,
+                'email' => $request->email,
+                'password' => Hash::make(Str::random(40)),
+            ]);
         }
 
         $evenement = Evenement::findOrFail($request->evenement_id);
