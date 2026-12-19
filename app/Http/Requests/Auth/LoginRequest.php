@@ -49,6 +49,14 @@ class LoginRequest extends FormRequest
             ]);
         }
 
+        if (Auth::user()->active === false) {
+            Auth::guard('web')->logout();
+
+            throw ValidationException::withMessages([
+                'email' => 'Votre compte a été désactivé. Contactez l’administrateur.',
+            ]);
+        }
+
         RateLimiter::clear($this->throttleKey());
     }
 

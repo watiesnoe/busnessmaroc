@@ -20,7 +20,8 @@ protected $fillable = [
     'name',
     'email',
     'password',
-    'role',       // client/admin
+    // 'role' est volontairement exclu : il est affecté explicitement
+    // (défaut en base : 'client') pour empêcher l'élévation de privilèges.
     'prenom',
     'nom',
     'telephone',
@@ -55,5 +56,6 @@ protected $fillable = [
     protected $casts = [
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
+        'active' => 'boolean',
     ];
 }
