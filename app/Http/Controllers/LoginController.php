@@ -48,6 +48,8 @@ class LoginController extends Controller
             // Redirection selon rôle
             if (Auth::user()->role === 'admin'|| Auth::user()->role === 'superadmin') {
                 return redirect()->intended(route('home.index'));
+            } elseif (Auth::user()->role === 'secretaire') {
+                return redirect()->intended(route('evenements.index'));
             } else {
                 return redirect()->intended(route('homesite.index'));
             }

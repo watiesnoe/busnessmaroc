@@ -42,7 +42,17 @@
                         <h5 class="mb-0 text-primary fw-bold">👥 Espace d'ajout des utilisateurs</h5>
 
                     </div>
-                    <div class="card-body bg-white">
+                    @if ($errors->any())
+                        <div class="alert alert-danger">
+                            <ul class="mb-0">
+                                @foreach ($errors->all() as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
+                    <form method="POST" action="{{ route('utilisateurs.store') }}" class="card-body bg-white">
+                        @csrf
                         <div class="row g-3">
 
 
@@ -69,7 +79,7 @@
                                 <select name="role" class="form-select shadow-sm" required>
                                     <option value="">-- Choisir le rôle --</option>
                                     <option value="admin">Administrateur</option>
-                                    <option value="agent">Agent</option>
+                                    <option value="secretaire">Secrétaire (guichet des tickets)</option>
                                     <option value="client">Client</option>
                                 </select>
                             </div>
@@ -90,7 +100,7 @@
                                     liste</a>
                             </div>
                         </div>
-                    </div>
+                    </form>
 
                 </div>
 

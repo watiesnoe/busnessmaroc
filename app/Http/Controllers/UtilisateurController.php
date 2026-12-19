@@ -202,6 +202,28 @@ class UtilisateurController extends Controller
         return view('admin.utilisateurs.create');
     }
 
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'prenom' => 'required|string|max:255',
+            'email' => 'required|email|max:255|unique:users,email',
+            'telephone' => 'nullable|string|max:30',
+            'role' => 'required|in:admin,secretaire,client',
+            'password' => 'required|string|min:8|confirmed',
+        ]);
+
+        User::create([
+            'name' => $validated['prenom'],
+            'prenom' => $validated['prenom'],
+            'email' => $validated['email'],
+            'telephone' => $validated['telephone'] ?? null,
+            'role' => $validated['role'],
+            'password' => $validated['password'], // haché par le cast « hashed » du modèle
+        ]);
+
+        return redirect()->route('utilisateurs.index')->with('success', 'Utilisateur créé avec succès.');
+    }
+
     public function showCv($id)
     {
         $candidature = Candidature::findOrFail($id);

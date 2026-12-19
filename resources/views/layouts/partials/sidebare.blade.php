@@ -3,7 +3,7 @@
     <div class="bg-header-dark">
         <div class="content-header bg-white-5">
             <!-- Logo -->
-            <a class="fw-semibold text-white tracking-wide" href="{{ route('home.index') }}">
+            <a class="fw-semibold text-white tracking-wide" href="{{ auth()->user()->role === 'secretaire' ? route('evenements.index') : route('home.index') }}">
                 <span class="smini-visible">
                     D<span class="opacity-75">x</span>
                 </span>
@@ -54,6 +54,7 @@
     <div class="js-sidebar-scroll">
         <div class="content-side">
             <ul class="nav-main">
+                @if (in_array(auth()->user()->role, ['admin', 'superadmin'], true))
                 <!-- Dashboard -->
                 <li class="nav-main-item">
                     <a class="nav-main-link active" href="{{ route('home.index') }}">
@@ -124,6 +125,8 @@
                     </a>
                 </li>
 
+                @endif
+
                 <!-- Événements -->
                 <li class="nav-main-item">
                     <a class="nav-main-link" href="{{ route('evenements.index') }}">
@@ -132,6 +135,7 @@
                     </a>
                 </li>
 
+                @if (in_array(auth()->user()->role, ['admin', 'superadmin'], true))
                 <!-- Actualités -->
                 <li class="nav-main-item">
                     <a class="nav-main-link" href="{{ route('adminactualite.index') }}">
@@ -147,6 +151,7 @@
                         <span class="nav-main-link-name">Configuration</span>
                     </a>
                 </li>
+                @endif
             </ul>
         </div>
     </div>
